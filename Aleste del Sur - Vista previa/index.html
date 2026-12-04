@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostelería · Aleste del Sur — vista previa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--font-heading--family:'Lora',Georgia,serif;--font-body--family:'Lora',Georgia,serif;--font-accent--family:'Inter',Arial,sans-serif;--font-accent--weight:700;--font-heading--weight:400}
+*,*::before,*::after{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F8F7F3;color:#1F2B26;font-family:var(--font-body--family)} img{max-width:100%}
+.pv-header{position:sticky;top:0;z-index:10;background:#F8F7F3;border-bottom:1px solid #E2EAE4}
+.pv-header__row{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+.pv-nav__list{display:flex;align-items:center;gap:30px;margin:0;padding:0;list-style:none;font-size:15px}
+.pv-nav a,.pv-toggle{color:#1F2B26;text-decoration:none} .pv-nav a:hover,.pv-toggle:hover,.pv-toggle[aria-expanded=true]{color:var(--sb-accent)}
+.pv-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.pv-chevron{transition:transform .2s ease} .pv-toggle[aria-expanded=true] .pv-chevron{transform:rotate(180deg)}
+.pv-toggle:focus-visible,.pv-nav a:focus-visible,.pv-burger:focus-visible{outline:2px solid #1F2B26;outline-offset:3px}
+.pv-sub__list{margin:0;padding:0;list-style:none}
+.pv-sub__title{margin:0 0 12px;font-family:var(--font-accent--family);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sb-text-muted)}
+.pv-sub__list a{display:block;padding:6px 0;font-size:15px}
+.pv-sub__all{font-family:var(--font-accent--family);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sb-accent)!important}
+@media (min-width:990px){
+ .pv-sub{position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-top:1px solid #E2EAE4;border-bottom:1px solid #E2EAE4;box-shadow:0 18px 30px -18px rgba(31,43,38,.25)}
+ .pv-sub__inner{display:flex;gap:72px;align-items:flex-start;max-width:calc(1240px + var(--sb-gutter)*2);margin:0 auto;padding:32px var(--sb-gutter) 36px}
+ .pv-sub__col{min-width:180px} .pv-sub__all{margin-left:auto;align-self:flex-end}
+ .pv-header__row{align-items:stretch} .header-logo,.pv-icons{align-self:center}
+ .pv-nav{display:flex} .pv-nav__list{align-items:stretch} .pv-item{display:flex;align-items:center}
+}
+.pv-icons{display:flex;gap:18px} .pv-icon{color:#1F2B26;display:inline-flex;padding:4px}
+.pv-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-left:-10px;padding:10px;border:0;background:none;cursor:pointer}
+.pv-burger span{display:block;height:1.5px;background:#1F2B26}
+.pv-utils{background:#E2EAE4;font-size:12px;font-family:Inter,Arial,sans-serif} .pv-utils .sb-container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:18px}
+@media (max-width:989px){
+ .pv-burger{display:flex} .header-logo{margin-right:auto}
+ .pv-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-bottom:1px solid #E2EAE4;padding:8px var(--sb-gutter) 20px}
+ .pv-nav.is-open{display:block;max-height:calc(100vh - 120px);overflow-y:auto}
+ .pv-nav__list{flex-direction:column;align-items:stretch;gap:0} .pv-item>a{display:block;padding:12px 0;font-size:17px}
+ .pv-toggle{width:100%;justify-content:space-between;font-size:17px}
+ .pv-sub__inner{display:grid;gap:18px;padding:6px 0 14px 14px;border-left:1px solid #E2EAE4}
+ .pv-sub__list a{padding:8px 0}
+ .pv-icons .pv-icon:nth-child(2){display:none}
+}
+</style>
+<style>
+  :root {
+    --sb-bg: #F8F7F3;
+    --sb-bg-rgb: 248 247 243;
+    --sb-soft: #E2EAE4;
+    --sb-text: #1F2B26;
+    --sb-text-muted: #46524C;
+    --sb-line: rgba(31, 43, 38, 0.18);
+    --sb-accent: #5A7A68;
+    --sb-accent-hover: #496354;
+    --sb-accent-text: #FFFFFF;
+    --sb-logo: #6B8A78;
+    --sb-radius-button: 40px;
+  }
+</style>
+
+<link rel="stylesheet" href="assets/aleste-del-sur.css">
+</head>
+<body>
+<div class="shopify-section sb-section sb-section--topbar"><div class="sb-topbar">
+  <div class="sb-container sb-topbar__inner"><p class="sb-topbar__message"><svg
+  class="sb-icon sb-icon--truck"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.2" r="1.8"/><circle cx="17" cy="17.2" r="1.8"/></svg><span>Envíos refrigerados 24/72h. en Sevilla Provincia</span>
+      </p><nav class="sb-topbar__nav" aria-label="Enlaces rápidos"><ul class="sb-topbar__links" role="list"><li >
+                  <a href="#">Contacto</a>
+                </li><li >
+                  <a href="#">Nuestras tiendas</a>
+                </li></ul><a
+            class="sb-topbar__social"
+            href="https://www.instagram.com/alestedelsur/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram (se abre en una pestaña nueva)"
+          ><svg
+  class="sb-icon sb-icon--instagram"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg></a></nav></div>
+</div>
+
+</div><header class="pv-header"><div class="sb-container pv-header__row">
+<button class="pv-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="pv-nav"><span></span><span></span><span></span></button>
+<a href="#" class="header-logo"><span class="sb-wordmark">Aleste del Sur</span></a>
+<nav id="pv-nav" class="pv-nav" aria-label="Menú principal"><ul class="pv-nav__list"><li class="pv-item pv-item--sub"><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pv-sub-tartas">Tartas<svg class="pv-chevron" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button><div class="pv-sub" id="pv-sub-tartas" hidden><div class="pv-sub__inner"><div class="pv-sub__col"><p class="pv-sub__title">Destacados</p><ul class="pv-sub__list"><li><a href="#">Novedades</a></li><li><a href="#">Más vendidas</a></li><li><a href="#">Ofertas</a></li></ul></div><div class="pv-sub__col"><p class="pv-sub__title">Tipos de tarta</p><ul class="pv-sub__list"><li><a href="#">Tartas clásicas</a></li><li><a href="#">Tartas de queso</a></li><li><a href="#">Tartas de chocolate</a></li><li><a href="#">Tartas de cumpleaños</a></li><li><a href="#">Tartas personalizadas</a></li><li><a href="#">Mini tartas</a></li></ul></div><a class="pv-sub__all" href="#">Ver todas las tartas →</a></div></div></li><li class="pv-item pv-item--sub"><button class="pv-toggle" type="button" aria-expanded="false" aria-controls="pv-sub-dulces">Dulces<svg class="pv-chevron" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button><div class="pv-sub" id="pv-sub-dulces" hidden><div class="pv-sub__inner"><div class="pv-sub__col"><p class="pv-sub__title">Destacados</p><ul class="pv-sub__list"><li><a href="#">Novedades</a></li><li><a href="#">Más vendidos</a></li><li><a href="#">Ofertas</a></li></ul></div><div class="pv-sub__col"><p class="pv-sub__title">Tipos de dulce</p><ul class="pv-sub__list"><li><a href="#">Trufas artesanas</a></li><li><a href="#">Galletas y cookies</a></li><li><a href="#">Bizcochos</a></li><li><a href="#">Mini bocados</a></li><li><a href="#">Mini tartaletas</a></li><li><a href="#">Mini alfajores</a></li></ul></div><a class="pv-sub__all" href="#">Ver todos los dulces →</a></div></div></li><li class="pv-item"><a href="#" class="menu-list__link" aria-current="page"><span class="menu-list__link-title">Hostelería</span></a></li><li class="pv-item"><a href="#"><span class="menu-list__link-title">Catering</span></a></li><li class="pv-item"><a href="#"><span class="menu-list__link-title">Sobre nosotros</span></a></li></ul></nav>
+<div class="pv-icons"><a href="#" class="pv-icon" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a><a href="#" class="pv-icon" aria-label="Cuenta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><a href="#" class="pv-icon" aria-label="Carrito"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
+</div></header>
+<main><div class="shopify-section sb-section"><section
+  class="sb-hero sb-hero--content-left"
+  style="--sb-hero-height: 480px; --sb-hero-veil: 0.85;"
+>
+  <div class="sb-hero__media">
+    <img
+    src="assets/sb-hosteleria-hero.jpg"
+    alt="Repostero cascando un huevo sobre un bol en el obrador"
+    class="sb-hero__img"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    style="object-position: center center;"
+  >
+  </div>
+
+  <div class="sb-container sb-hero__inner">
+    <div class="sb-hero__content"><h1 class="sb-hero__title sb-heading">Hostelería</h1><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contáctanos</a></div>
+  </div>
+</section>
+
+</div><div class="shopify-section sb-section"><section
+  class="sb-split sb-split--image-left sb-surface--page"
+  style="--sb-split-min-height: 440px;"
+>
+  <div class="sb-split__media">
+    <img
+    src="assets/sb-restaurantes.jpg"
+    alt="Tartas artesanas en la vitrina refrigerada de Aleste del Sur"
+    class="sb-split__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+  </div>
+
+  <div class="sb-split__content">
+    <div class="sb-split__inner"><h2 class="sb-split__title sb-heading">Restaurantes</h2><div class="sb-split__text sb-rte"><p>Hablar de nuestros dulces es sinónimo de artesanía, de texturas, de sabores y de pasión por las cosas bien hechas.</p><p>Por eso ponemos a tu disposición nuestra amplia gama de tartas y dulces.</p><p>Queremos escucharte y saber que es lo que necesitas para que podamos continuar ofreciéndote nuestros mejores productos.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contáctanos</a></div>
+  </div>
+</section>
+
+</div><div class="shopify-section sb-section"><section
+  class="sb-split sb-split--image-right sb-surface--page"
+  style="--sb-split-min-height: 440px;"
+>
+  <div class="sb-split__media">
+    <img
+    src="assets/sb-catering.jpg"
+    alt="Pastel de terciopelo rojo con frambuesas y tartaleta de frutos rojos"
+    class="sb-split__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+  </div>
+
+  <div class="sb-split__content">
+    <div class="sb-split__inner"><h2 class="sb-split__title sb-heading">Catering</h2><div class="sb-split__text sb-rte"><p>El postre es el colofón final de todo gran evento y en Aleste del Sur somos conscientes de ello.</p><p>Suma nuestros dulces a tu evento y dótalo de un sabor único que todos los invitados recordaran con dulzura.</p><p>Somos especialistas en eventos sociales y corporativos y sobre todo somos expertos escuchándote.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contáctanos</a></div>
+  </div>
+</section>
+
+</div><div class="shopify-section sb-section"><section
+  class="sb-split sb-split--image-left sb-surface--page"
+  style="--sb-split-min-height: 440px;"
+>
+  <div class="sb-split__media">
+    <img
+    src="assets/sb-trufas.jpg"
+    alt="Trufas artesanas de chocolate negro, chocolate blanco y caramelo con crujiente"
+    class="sb-split__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+  </div>
+
+  <div class="sb-split__content">
+    <div class="sb-split__inner"><h2 class="sb-split__title sb-heading">Trufas artesanas</h2><div class="sb-split__text sb-rte"><p>Nuestras trufas rebosan pasión por la repostería artesanal, es por ello que podemos ofrecerte un producto actual en el que aunamos nuestro respeto y cariño por la tradición y nuestra constante pasión por la innovación.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Ver trufas</a></div>
+  </div>
+</section>
+
+</div><div class="shopify-section sb-section"><section
+  class="sb-cards sb-surface--page"
+  style="--sb-card-ratio: 4 / 3;"
+>
+  <div class="sb-container"><ul class="sb-cards__grid" role="list"><li class="sb-card" >
+            <div class="sb-card__media">
+              <img
+    src="assets/sb-mini-bocados.jpg"
+    alt="Mini bocados de hojaldre craquelado rellenos de crema"
+    class="sb-card__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+            </div>
+            <div class="sb-card__body"><h3 class="sb-card__title sb-heading">Mini Bocados</h3><div class="sb-card__text sb-rte"><p>Pequeños bocados repletos de sabor. Recién elaborados de manera artesanal con ingredientes de primera calidad.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contactar</a></div>
+          </li><li class="sb-card" >
+            <div class="sb-card__media">
+              <img
+    src="assets/sb-mini-tartaletas.jpg"
+    alt="Mini tartaletas de mantequilla con crema y frutos rojos"
+    class="sb-card__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+            </div>
+            <div class="sb-card__body"><h3 class="sb-card__title sb-heading">Mini Tartaletas</h3><div class="sb-card__text sb-rte"><p>Deliciosa selección de tartaletas de mantequilla, rellenas con los mejores ingredientes.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contactar</a></div>
+          </li><li class="sb-card" >
+            <div class="sb-card__media">
+              <img
+    src="assets/sb-mini-alfajores.jpg"
+    alt="Mini alfajores de coco y bañados en chocolate"
+    class="sb-card__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+            </div>
+            <div class="sb-card__body"><h3 class="sb-card__title sb-heading">Mini Alfajores</h3><div class="sb-card__text sb-rte"><p>Deliciosos y delicados. El placer intenso de un bocado extraordinario.</p></div><a
+      href="#"
+      class="sb-button sb-button--primary"
+      
+    >Contactar</a></div>
+          </li></ul></div>
+</section>
+
+</div><div class="shopify-section sb-section"><section
+  class="sb-gallery sb-surface--page"
+  style="--sb-gallery-cols: 4; --sb-gallery-cols-mobile: 2; --sb-gallery-gap: 8px; --sb-gallery-ratio: 6 / 5;"
+>
+  <div class="sb-container"><ul class="sb-gallery__grid" role="list"><li class="sb-gallery__item" >
+            <img
+    src="assets/sb-hosteleria-linea-1.jpg"
+    alt="Porción de pastel de chocolate y avellana servida en plato de Aleste del Sur"
+    class="sb-gallery__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+          </li><li class="sb-gallery__item" >
+            <img
+    src="assets/sb-hosteleria-linea-2.jpg"
+    alt="Tarta de chocolate servida con café en una terraza"
+    class="sb-gallery__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+          </li><li class="sb-gallery__item" >
+            <img
+    src="assets/sb-hosteleria-linea-4.jpg"
+    alt="Café con leche con arte latte en taza verde"
+    class="sb-gallery__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+          </li><li class="sb-gallery__item" >
+            <img
+    src="assets/sb-hosteleria-linea-3.jpg"
+    alt="Bandeja de trufas variadas junto a tulipanes"
+    class="sb-gallery__img"
+    loading="lazy"
+    
+    decoding="async"
+    style="object-position: center center;"
+  >
+          </li></ul></div>
+</section>
+
+</div><div class="shopify-section sb-section"><section class="sb-quality sb-surface--soft">
+  <div class="sb-container sb-quality__inner"><h2 class="sb-quality__heading sb-heading">Comprometidos con la calidad</h2><div class="sb-quality__intro sb-rte"><p>En Aleste del Sur tenemos un firme compromiso con la satisfacción de nuestros clientes, por eso elaboramos nuestros productos eligiendo siempre los mejores ingredientes.</p></div><ul class="sb-quality__list" role="list"><li class="sb-quality__item" >
+            <span class="sb-quality__icon"><svg
+  class="sb-icon sb-icon--snowflake"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><g transform="rotate(0 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g><g transform="rotate(60 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g><g transform="rotate(120 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g><g transform="rotate(180 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g><g transform="rotate(240 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g><g transform="rotate(300 12 12)"><path d="M12 12V2.5"/><path d="M9.6 4.4 12 6.6l2.4-2.2"/></g></svg></span>
+            <p class="sb-quality__label">
+              <span class="sb-quality__title">Envíos refrigerados 24/72h.</span><span class="sb-quality__subtitle">en Sevilla Provincia</span></p>
+          </li><li class="sb-quality__item" >
+            <span class="sb-quality__icon"><svg
+  class="sb-icon sb-icon--cupcake"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5.5 11.5h13l-1.9 8.5H7.4z"/><path d="M5 11.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5"/><circle cx="12" cy="4" r="1.3"/><path d="M10 11.5l.4 8.5M14 11.5l-.4 8.5"/></svg></span>
+            <p class="sb-quality__label">
+              <span class="sb-quality__title">Productos elaborados</span><span class="sb-quality__subtitle">artesanalmente cada día</span></p>
+          </li><li class="sb-quality__item" >
+            <span class="sb-quality__icon"><svg
+  class="sb-icon sb-icon--cake"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M3.5 20.5h17"/><path d="M5 20.5v-7.5h14v7.5"/><path d="M5 15.8c1.4 1 2.8 1 4.2 0s2.8-1 4.2 0 2.8 1 4.2 0 1-.7 1.4-.4"/><path d="M12 13V9.5"/><path d="M12 7.3c.9-.8.9-1.8 0-2.8-.9 1-.9 2 0 2.8z"/></svg></span>
+            <p class="sb-quality__label">
+              <span class="sb-quality__title">Elaboramos la Tarta</span><span class="sb-quality__subtitle">de tus sueños</span></p>
+          </li></ul></div>
+</section>
+
+</div></main>
+<footer><div class="shopify-section sb-section sb-section--footer"><div class="sb-footer">
+  <div class="sb-container sb-footer__grid"><div class="sb-footer__col sb-footer__col--brand" >
+            <a class="sb-footer__logo" href="#"><span class="sb-wordmark">Aleste del Sur</span></a><a
+                class="sb-footer__social"
+                href="https://www.instagram.com/alestedelsur/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram (se abre en una pestaña nueva)"
+              ><svg
+  class="sb-icon sb-icon--instagram"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg></a></div><div class="sb-footer__col sb-footer__col--menu" >
+              <details class="sb-footer__disclosure" open>
+                <summary class="sb-footer__heading">Aleste del Sur</summary>
+                <ul class="sb-footer__list" role="list"><li>
+                      <a
+                        href="#"
+                        
+                      >Inicio</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                      >Tartas</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                      >Dulces</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                          aria-current="page"
+                        
+                      >Hostelería</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                      >Catering</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                      >Sobre nosotros</a>
+                    </li><li>
+                      <a
+                        href="#"
+                        
+                      >Contacto</a>
+                    </li></ul>
+              </details>
+            </div><div
+            class="sb-footer__col sb-footer__col--stores"
+            
+              id="tiendas"
+            
+            
+          ><h2 class="sb-footer__heading">Nuestras tiendas</h2><ul class="sb-footer__stores" role="list"><li class="sb-footer__store"><span class="sb-footer__store-name">Aleste del Sur</span><span class="sb-footer__store-address">Calle pendiente</span></li></ul>
+          </div><div class="sb-footer__col sb-footer__col--contact" ><h2 class="sb-footer__heading">Contacto</h2><ul class="sb-footer__list sb-footer__list--icons" role="list"><li>
+                  <a href="mailto:hola@alestedelsur.es"><svg
+  class="sb-icon sb-icon--mail"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>hola@alestedelsur.es</a>
+                </li><li>
+                  <a href="tel:+34955123456"><svg
+  class="sb-icon sb-icon--phone"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M6.2 3.5h3.1l1.6 4.2-2 1.3a10.5 10.5 0 0 0 6.1 6.1l1.3-2 4.2 1.6v3.1a1.7 1.7 0 0 1-1.8 1.7A15.7 15.7 0 0 1 4.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>(34) 955 123 456</a>
+                </li></ul>
+          </div><div class="sb-footer__col sb-footer__col--newsletter" ><h2 class="sb-footer__heading">No te pierdas nuestras novedades más dulces</h2><div class="sb-footer__text sb-rte"><p>Suscríbete a nuestra newsletter y disfruta de nuestras novedades más dulces.</p></div><form class="sb-newsletter" action="#" onsubmit="this.querySelector('.sb-newsletter__status').hidden=false;return false;">
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="sb-newsletter__field">
+                <label class="sb-visually-hidden" for="SbNewsletter-newsletter-email">Email</label>
+                <input
+                  id="SbNewsletter-newsletter-email"
+                  class="sb-newsletter__input"
+                  type="email"
+                  name="contact[email]"
+                  value=""
+                  placeholder="Tu email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                  
+                >
+                <button type="submit" class="sb-button sb-button--primary sb-newsletter__submit">Suscribirme</button>
+              </div><p class="sb-newsletter__status" role="status" hidden>Vista previa: el formulario funcionará en la tienda Shopify.</p></form>
+          </div></div>
+</div>
+
+<script>
+  (() => {
+    const mq = window.matchMedia('(max-width: 749px)');
+    const sync = () => {
+      document.querySelectorAll('.sb-footer__disclosure').forEach((el) => {
+        el.open = !mq.matches;
+      });
+    };
+    sync();
+    mq.addEventListener('change', sync);
+  })();
+</script>
+
+</div><div class="pv-utils"><div class="sb-container"><span>© 2026, Aleste del Sur</span><span>Política de privacidad · Aviso legal · Términos del servicio</span></div></div></footer>
+<script>
+  const b = document.querySelector('.pv-burger'), n = document.getElementById('pv-nav');
+  b.addEventListener('click', () => { const o = n.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
+
+  // Dropdowns (Tartas, Dulces): click/tap to open; hover also opens on desktop.
+  const toggles = [...document.querySelectorAll('.pv-toggle')];
+  const desktop = window.matchMedia('(min-width: 990px) and (hover: hover)');
+  const setOpen = (t, open) => {
+    t.setAttribute('aria-expanded', open);
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !open;
+  };
+  const closeAll = (except) => toggles.forEach((t) => t !== except && setOpen(t, false));
+  toggles.forEach((t) => {
+    t.addEventListener('click', () => { const open = t.getAttribute('aria-expanded') !== 'true'; closeAll(t); setOpen(t, open); });
+    const item = t.closest('.pv-item');
+    item.addEventListener('mouseenter', () => { if (desktop.matches) { closeAll(t); setOpen(t, true); } });
+    item.addEventListener('mouseleave', () => { if (desktop.matches) setOpen(t, false); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.pv-header')) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = toggles.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (open) { setOpen(open, false); open.focus(); }
+  });
+
+  // Preview only: placeholder links do nothing (no jump to the top of the page).
+  document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+</script>
+</body></html>

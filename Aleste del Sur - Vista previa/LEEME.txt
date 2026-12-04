@@ -1,0 +1,20 @@
+﻿VISTA PREVIA — PÁGINA DE HOSTELERÍA · ALESTE DEL SUR
+=====================================================
+
+Cómo verla
+- Haz doble clic en "index.html" para ver la página en el navegador.
+- Haz doble clic en "vista-movil.html" para verla en formato móvil y tablet.
+- Necesita conexión a internet solo para cargar las tipografías.
+
+Qué es
+Es una vista previa del diseño de la página de Hostelería de la nueva tienda online.
+Los botones, enlaces y el formulario de newsletter son de muestra: funcionarán
+en la tienda definitiva.
+
+Ten en cuenta
+- Los textos, fotografías y datos de contacto son provisionales y se sustituirán
+  por los definitivos.
+- El menú superior es de ejemplo.
+
+Para pedir cambios, indica la sección (por ejemplo "Catering" o "pie de página")
+y qué te gustaría cambiar.
